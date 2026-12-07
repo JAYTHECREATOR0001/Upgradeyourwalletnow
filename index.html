@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff1010">
+<title>AdPulse Wallet</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ff1010;
+    color: white;
+    min-height: 100vh;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* WALLET SCREEN */
+
+.wallet {
+    background: #ff1010;
+    min-height: 100vh;
+    padding-bottom: 30px;
+}
+
+.header {
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: rgba(190, 0, 0, 0.12);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.header h1 {
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.menu {
+    position: absolute;
+    left: 50px;
+    font-size: 34px;
+    font-weight: 300;
+}
+
+.verified {
+    display: flex;
+    align-items: center;
+    gap: 65px;
+    padding: 40px 7%;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.verified-icon {
+    font-size: 100px;
+}
+
+.profile {
+    text-align: center;
+    margin-top: 90px;
+}
+
+.avatar {
+    width: 250px;
+    height: 250px;
+    margin: auto;
+    border-radius: 50%;
+    border: 9px solid rgba(255,255,255,0.3);
+    background: rgba(150,0,0,0.48);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 125px;
+}
+
+.name {
+    font-size: 55px;
+    font-weight: bold;
+    margin-top: 35px;
+}
+
+.level {
+    font-size: 37px;
+    margin-top: 12px;
+}
+
+.gold {
+    color: #ffdc45;
+    font-weight: bold;
+}
+
+.balance-section {
+    text-align: center;
+    margin-top: 105px;
+}
+
+.balance-title {
+    font-size: 37px;
+    opacity: 0.8;
+}
+
+.loader {
+    width: 46px;
+    height: 46px;
+    border: 4px solid rgba(100,0,0,0.4);
+    border-top-color: transparent;
+    border-radius: 50%;
+    margin: 55px auto 75px;
+}
+
+.balance {
+    font-size: 78px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.demo-note {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-top: 12px;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-top: 65px;
+}
+
+.action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 36px;
+    font-weight: bold;
+    cursor: default;
+}
+
+.topup {
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.topup:hover {
+    transform: scale(1.05);
+}
+
+.topup:active {
+    opacity: 0.7;
+}
+
+.action-icon {
+    font-size: 48px;
+}
+
+.progress {
+    margin: 75px 4.5% 0;
+}
+
+.progress-title {
+    font-size: 30px;
+    margin-bottom: 22px;
+}
+
+.progress-bar {
+    height: 19px;
+    border-radius: 30px;
+    background: white;
+    width: 100%;
+}
+
+/* TOP UP SCREEN */
+
+.topup-screen {
+    background: #f7f7f7;
+    color: #222;
+    min-height: 100vh;
+}
+
+.topup-header {
+    background: #ed1010;
+    color: white;
+    text-align: center;
+    padding: 27px 15px;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.topup-content {
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 0 22px 40px;
+}
+
+.btc-icon {
+    width: 85px;
+    height: 85px;
+    background: #f7931a;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    font-weight: bold;
+    margin: 0 auto 22px;
+}
+
+.topup-content h2 {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.address-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    margin-bottom: 25px;
+}
+
+.address-label {
+    font-size: 14px;
+    color: #777;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.address {
+    background: #f2f2f2;
+    padding: 17px 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    user-select: text;
+    color: #222;
+}
+
+.network {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+}
+
+.network strong {
+    color: #222;
+}
+
+.instructions {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+}
+
+.instructions h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+}
+
+.step-number {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #ed1010;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.step-text {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.warning {
+    background: #fff0e0;
+    border: 1px solid #f5c58f;
+    color: #804600;
+    padding: 17px;
+    border-radius: 9px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 22px;
+}
+
+.footer {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media(max-width:600px) {
+    .header {
+        height: 65px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .menu {
+        left: 20px;
+        font-size: 27px;
+    }
+
+    .verified {
+        gap: 30px;
+        padding: 30px 6%;
+        font-size: 19px;
+    }
+
+    .verified-icon {
+        font-size: 75px;
+    }
+
+    .profile {
+        margin-top: 85px;
+    }
+
+    .avatar {
+        width: 180px;
+        height: 180px;
+        font-size: 90px;
+    }
+
+    .name {
+        font-size: 37px;
+        margin-top: 30px;
+    }
+
+    .level {
+        font-size: 27px;
+    }
+
+    .balance-section {
+        margin-top: 110px;
+    }
+
+    .balance-title {
+        font-size: 27px;
+    }
+
+    .balance {
+        font-size: clamp(35px, 9vw, 55px);
+    }
+
+    .actions {
+        margin-top: 65px;
+    }
+
+    .action {
+        font-size: 23px;
+        gap: 7px;
+    }
+
+    .action-icon {
+        font-size: 34px;
+    }
+
+    .progress {
+        margin-top: 75px;
+    }
+
+    .progress-title {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WALLET SCREEN -->
+
+<div class="screen wallet active" id="walletScreen">
+
+    <div class="header">
+        <div class="menu">☰</div>
+        <h1>AdPulse Wallet</h1>
+    </div>
+
+    <div class="verified">
+        <div class="verified-icon">🏅</div>
+        <div>WITHDRAWAL VERIFIED</div>
+    </div>
+
+    <div class="profile">
+
+        <div class="avatar">👤</div>
+
+        <div class="name">JASVIR SINGH</div>
+
+        <div class="level">
+            Level: <span class="gold">Gold</span>
+        </div>
+
+    </div>
+
+    <div class="balance-section">
+
+        <div class="balance-title">
+            AVAILABLE BALANCE:
+        </div>
+
+        <div class="loader"></div>
+
+        <div class="balance">13,775.84</div>
+
+        <div class="demo-note">
+            DEMO BALANCE — NOT PROOF OF FUNDS
+        </div>
+
+    </div>
+
+    <div class="actions">
+
+        <div class="action topup" onclick="openTopup()">
+            <span class="action-icon">⊕</span>
+            <span>Top-Up</span>
+        </div>
+
+        <div class="action">
+            <span class="action-icon">💳</span>
+            <span>Spend</span>
+        </div>
+
+        <div class="action">
+            <span class="action-icon">▶</span>
+            <span>Tasks</span>
+        </div>
+
+    </div>
+
+    <div class="progress">
+        <div class="progress-title">withdrawal progress</div>
+        <div class="progress-bar"></div>
+    </div>
+
+</div>
+
+
+<!-- TOP UP SCREEN -->
+
+<div class="screen topup-screen" id="topupScreen">
+
+    <div class="topup-header">
+        AdPulse Wallet — Top-Up
+    </div>
+
+    <div class="topup-content">
+
+        <div class="btc-icon">₿</div>
+
+        <h2>Bitcoin Deposit</h2>
+
+        <div class="subtitle">
+            Deposit Bitcoin to your designated wallet address.
+        </div>
+
+        <div class="address-card">
+
+            <div class="address-label">
+                YOUR BITCOIN DEPOSIT ADDRESS
+            </div>
+
+            <div class="address">
+                1J593uDXu1n5atWUfQaeVtfE4G5dFoEP5K
+            </div>
+
+            <div class="network">
+                Network: <strong>Bitcoin (BTC)</strong>
+            </div>
+
+        </div>
+
+        <div class="instructions">
+
+            <h3>How to Top-Up</h3>
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-text">
+                    Open your external cryptocurrency wallet or exchange where you hold Bitcoin.
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-text">
+                    Select <strong>Bitcoin (BTC)</strong> and choose the Send or Withdraw option.
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-text">
+                    Enter the AdPulse Bitcoin deposit address displayed above. Check every character before proceeding.
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-text">
+                    Enter the amount of BTC you intend to send and review the transaction details and network fee.
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-text">
+                    Confirm the transaction in your wallet. Track it using the transaction ID on a Bitcoin block explorer.
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">6</div>
+                <div class="step-text">
+                    Wait for the required Bitcoin network confirmations. A transaction does not guarantee that this demo wallet balance will be credited.
+                </div>
+            </div>
+
+        </div>
+
+        <div class="warning">
+            <strong>Important Security Notice</strong><br><br>
+            Only send BTC over the Bitcoin network. Never send USDT, ETH, or other cryptocurrencies to this address. Verify that you control the receiving wallet before transferring funds. Blockchain transactions cannot normally be reversed.
+        </div>
+
+        <div class="footer">
+            AdPulse Wallet · Bitcoin Network
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function openTopup() {
+
+    document.getElementById("walletScreen")
+        .classList.remove("active");
+
+    document.getElementById("topupScreen")
+        .classList.add("active");
+
+    window.history.pushState(
+        { page: "topup" },
+        "",
+        "#topup"
+    );
+
+    window.scrollTo(0, 0);
+}
+
+function showWallet() {
+
+    document.getElementById("topupScreen")
+        .classList.remove("active");
+
+    document.getElementById("walletScreen")
+        .classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+window.addEventListener("popstate", function() {
+
+    if (window.location.hash === "#topup") {
+        document.getElementById("walletScreen")
+            .classList.remove("active");
+
+        document.getElementById("topupScreen")
+            .classList.add("active");
+    } else {
+        showWallet();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
